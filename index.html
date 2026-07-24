@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boyfriend OS 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'JetBrains Mono',monospace}
+body{background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden}
+.container{width:90%;max-width:700px;text-align:center;z-index:5}h1{font-size:42px;margin-bottom:20px}h2{margin:25px 0}.progress{width:100%;height:25px;background:#222;border-radius:20px;overflow:hidden;margin:20px 0}.bar{height:100%;width:0%;background:#4ade80;transition:.4s}.section{display:none;animation:fade 1s}.active{display:block}button{margin-top:30px;padding:14px 28px;border:none;border-radius:10px;background:#3b82f6;color:white;font-size:18px;cursor:pointer;transition:.3s}button:hover{transform:scale(1.05)}ul{text-align:left;display:inline-block;margin-top:20px;line-height:2;font-size:18px}.small{font-size:18px;margin-top:15px;line-height:1.8}#hearts{position:fixed;width:100%;height:100%;top:0;left:0;overflow:hidden;pointer-events:none}.heart{position:absolute;color:#ff4d6d;font-size:20px;animation:float 10s linear infinite;opacity:.5}.confetti{position:absolute;width:8px;height:8px;animation:fall 4s linear forwards}@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%{transform:translateY(100vh)}100%{transform:translateY(-120vh)}}@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<div class="container">
+<div id="loading" class="section active"><h1>💙 Boyfriend OS</h1><h2>Updating Version 1.0 → 2.0</h2><p id="status">Analyzing mistakes...</p><div class="progress"><div class="bar" id="bar"></div></div><p id="percent">0%</p></div>
+<div id="update" class="section"><h1>✅ Update Complete</h1><h2>New Features Installed</h2><ul><li>✔ More Nice</li><li>✔ Better Listener</li><li>✔ More Appreciation</li><li>✔ More Date Nights</li><li>✔ More Random Flowers</li><li>✔ Making You Smile Every Day</li></ul><br><button onclick="showNotes()">View Update Notes</button></div>
+<div id="notes" class="section"><h1>📄 Update Notes</h1><div class="small"><p>🐞 Being Mean<br><b>Fixed.</b></p><br><p>🐞 Not listening and making jokes<br><b>Fixed.</b></p><br><p>🐞 Hurting my bunny<br><b>I'm committed to doing better every day.</b></p><br><p>🐞 Forgetting how lucky I am<br><b>Permanently Fixed.</b></p></div><button onclick="showFinal()">Continue</button></div>
+<div id="final" class="section"><h1>❤️ One Last Thing...</h1><p class="small">If there were a button that could undo hurting you...</p><button onclick="undo()">Undo</button><p id="undoText" class="small"></p></div>
+</div>
+<script>
+const bar=document.getElementById('bar'),percent=document.getElementById('percent'),status=document.getElementById('status');const messages=['Analyzing mistakes...','Accepting responsibility...','Learning from them...','Becoming a better partner...'];let p=0;const interval=setInterval(()=>{p++;bar.style.width=p+'%';percent.innerText=p+'%';if(p==25)status.innerText=messages[1];if(p==50)status.innerText=messages[2];if(p==75)status.innerText=messages[3];if(p>=100){clearInterval(interval);setTimeout(()=>{loading.classList.remove('active');update.classList.add('active')},800)}},40);
+function showNotes(){update.classList.remove('active');notes.classList.add('active')}function showFinal(){notes.classList.remove('active');final.classList.add('active')}function undo(){document.getElementById('undoText').innerHTML="<br><b>❌ Error 403</b><br><br>The past can't be changed...<br><br><b>But the future can.</b><br><br>I know I hurt you, and I'm truly sorry. I don't expect this website to fix everything. I hope it simply shows that I'm taking responsibility and that I want us to be perfect again.";confetti()}function confetti(){for(let i=0;i<180;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=`hsl(${Math.random()*360},100%,60%)`;c.style.animationDelay=Math.random()+'s';document.body.appendChild(c)}}for(let i=0;i<35;i++){let h=document.createElement('div');h.className='heart';h.innerHTML='❤';h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*20)+'px';h.style.animationDuration=(6+Math.random()*8)+'s';h.style.animationDelay=Math.random()*5+'s';document.getElementById('hearts').appendChild(h)}
+</script>
+</body>
+</html>
